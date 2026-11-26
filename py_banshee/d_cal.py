@@ -127,13 +127,13 @@ def gaussian_distance(R, DATA, SampleSize_1=1000,
     for i in range(M):
         # d-calibration for NRC
         # drawing random normal samples from the empirical correlation matrix
-        Z1 = np.random.multivariate_normal(np.zeros(Nvar), RHO, SampleSize_1)
+        Z1 = np.random.multivariate_normal(np.zeros(Nvar), rho, SampleSize_1)
         # computing correlation matrix for the sampled normal distribution
         RHO1 = np.corrcoef(Z1, rowvar=False)
         # transforming product moment correlation to rank correlation
         S1 = pearsontorank(RHO1)
         # repeated for another set of samples
-        Z2 = np.random.multivariate_normal(np.zeros(Nvar), RHO, SampleSize_1)
+        Z2 = np.random.multivariate_normal(np.zeros(Nvar), rho, SampleSize_1)
         RHO2 = np.corrcoef(Z2, rowvar=False)
         S2 = pearsontorank(RHO2)
 
