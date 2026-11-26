@@ -8,10 +8,14 @@ E-mail:  m.a.mendozalugo@tudelft.nl, paulkoot6@gmail.com & O.MoralesNapoles@tude
 
 """
 import numpy as np
-from scipy.interpolate import interp1d
-from py_banshee.prediction import ecdf, make_dist
-from scipy.stats import norm
 import pandas as pd
+from scipy.interpolate import interp1d
+from scipy.stats import norm
+
+from py_banshee.prediction import ecdf, make_dist
+from py_banshee.rankcorr import ranktopearson
+
+
 
 
 def generate_samples(R, n, names, data, empirical_data=True, distributions=[], parameters=[]):
@@ -58,7 +62,8 @@ def generate_samples(R, n, names, data, empirical_data=True, distributions=[], p
         y = [ecdf(rand_val[i])[0] for i in range(d)]
         x = [ecdf(rand_val[i])[1] for i in range(d)]
 
-    U = norm.cdf(np.random.multivariate_normal(np.zeros(d), R, n))  # copula rand
+    U = norm.cdf(np.random.multivariate_normal(np.zeros(d), ranktopearson(R), n))  # copula rand
+         
     f_int = np.array([interp1d(y[z], x[z], kind='nearest') for z in range(d)])
     samples = np.array([f_int[i](U[:, i]) for i in range(d)]).transpose()
     samples = pd.DataFrame(samples, columns=names)
